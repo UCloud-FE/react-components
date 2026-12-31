@@ -698,7 +698,8 @@ class Table extends Component {
                             return false;
                         }
                         if (_.isNumber(value)) {
-                            value = '' + value;
+                            const matches = option => String(value) === String(option);
+                            return multiple ? filterValue.some(matches) : matches(filterValue);
                         } else if (!_.isString(value)) {
                             return false;
                         }
