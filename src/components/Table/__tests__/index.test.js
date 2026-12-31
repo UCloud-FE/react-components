@@ -350,6 +350,27 @@ describe('Table', () => {
         expect(document.querySelectorAll('.uc-fe-modal-footer').length).toBe(1);
         document.querySelectorAll('.uc-fe-modal-footer')[0].querySelectorAll('.uc-fe-button')[1].click();
     });
+    test.each([
+        [false, 12],
+        [true, ['12']]
+    ])('numeric filter matches the entire value (multiple: %s)', (multiple, value) => {
+        const columns = [
+            {
+                title: 'number',
+                key: 'number',
+                dataIndex: 'number',
+                filter: { multiple, value, options: [12, 123] },
+                render: function renderNumber(number) {
+                    return <span>row-{number}</span>;
+                }
+            }
+        ];
+        const dataSource = [{ key: 'a', number: 12 }, { key: 'b', number: 123 }];
+        const { queryByText } = render(<Table columns={columns} dataSource={dataSource} />);
+        expect(queryByText('row-12')).not.toBeNull();
+        expect(queryByText('row-123')).toBeNull();
+    });
+
     test('filter', () => {
         class Demo extends React.Component {
             render() {
